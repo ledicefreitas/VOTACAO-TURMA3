@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votação: Agência Campeã da Turma 2</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e40af;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #4b5563;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .campaigns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .campaign-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .campaign-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: #3b82f6;
+        }
+
+        .campaign-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .image-upload-area {
+            border: 3px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 3rem 1rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-upload-area:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .image-upload-area input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .slogan-section {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .slogan-label {
+            font-weight: 700;
+            color: #1e40af;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .slogan-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            font-style: italic;
+        }
+
+        .legenda-section {
+            background: #eff6ff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .legenda-label {
+            font-weight: 700;
+            color: #1e40af;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .vote-section {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .vote-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .vote-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        }
+
+        .vote-text {
+            font-size: 1.3rem;
+            color: #1f2937;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .campaigns-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .campaign-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Votação: Agência Campeã da Turma 2 – Desafio de Campanha com IA</h1>
+            <p>Você está sendo convidado(a) a ajudar a eleger a Agência Campeã da Turma!</p>
+            <p>Os alunos criaram campanhas no Instagram para um e-commerce de produtos sustentáveis, seguindo um briefing real e usando ferramentas de Inteligência Artificial. Abaixo, veja as propostas criadas para o primeiro post da campanha — cada uma com a arte e o slogan criados pelos grupos. Escolha aquela que, na sua opinião, apresenta melhor criatividade, coerência com o briefing e potencial de engajamento.</p>
+        </div>
+
+        <div class="campaigns-grid">
+            <div class="campaign-card">
+                <div class="campaign-number">Campanha 1</div>
+                <div class="image-upload-area">
+                    <img src="GRUPO1TURMA2.jpg" alt="Campanha 1" class="preview-image">
+                </div>
+                <div class="slogan-section">
+                    <div class="slogan-label">Slogan:</div>
+                    <div class="slogan-text">“Consumo que conecta: você, sua cidade e o planeta.”</div>
+                </div>
+                <div class="legenda-section">
+                    <div class="legenda-label">Legenda:</div>
+                    <div style="color: #64748b; font-style: italic;">Esta campanha não possui legenda.</div>
+                </div>
+            </div>
+
+            <div class="campaign-card">
+                <div class="campaign-number">Campanha 2</div>
+                <div class="image-upload-area">
+                    <img src="GRUPO2TURMA2.jpg" alt="Campanha 2" class="preview-image">
+                </div>
+                <div class="slogan-section">
+                    <div class="slogan-label">Slogan:</div>
+                    <div class="slogan-text">"Compre consciente. Viva sustentável."</div>
+                </div>
+                <div class="legenda-section">
+                    <div class="legenda-label">Legenda:</div>
+                    <div>🌿<strong>Compre consciente. Viva sustentável.</strong><br><br>
+                    Cuidar do planeta começa com escolhas simples — como apoiar quem está perto de você.<br><br>
+                    Na nossa loja, você encontra produtos ecológicos, acessíveis e pensados para facilitar seu dia a dia de forma responsável.<br><br>
+                    ✅ Entrega local, rápida e com menor impacto ambiental<br>
+                    ✅ Atendimento direto pelo WhatsApp ou Instagram<br>
+                    ✅ Produtos selecionados com propósito sustentável</div>
+                </div>
+            </div>
+
+            <div class="campaign-card">
+                <div class="campaign-number">Campanha 3</div>
+                <div class="image-upload-area">
+                    <img src="GRUPO3TURMA2.jpg" alt="Campanha 3" class="preview-image">
+                </div>
+                <div class="slogan-section">
+                    <div class="slogan-label">Slogan:</div>
+                    <div class="slogan-text">"Sustentável de Verdade. Local de Coração."</div>
+                </div>
+                <div class="legenda-section">
+                    <div class="legenda-label">Legenda:</div>
+                    <div>Já pensou em transformar sua compra em um impacto positivo?<br>
+                     Aqui, na Biotech você encontra <strong>produtos sustentáveis</strong> com <strong>entrega local</strong> — mais prático, consciente e com menos impacto ambiental.<br><br>
+                     Apoie o comércio da sua cidade.<br>
+                     Tenha contato direto com quem vende.<br>
+                     Receba em casa de forma rápida e sustentável.<br><br>
+                     #sustentabilidade #produtos #empresa</div>
+                </div>
+            </div>
+
+            <div class="campaign-card">
+                <div class="campaign-number">Campanha 4</div>
+                <div class="image-upload-area">
+                    <img src="GRUPO4TURMA2.jpg" alt="Campanha 4" class="preview-image">
+                </div>
+                <div class="slogan-section">
+                    <div class="slogan-label">Slogan:</div>
+                    <div class="slogan-text">“SUA ESCOLHA DE HOJE, É O FUTURO DE AMANHA"</div>
+                </div>
+                <div class="legenda-section">
+                    <div class="legenda-label">Legenda:</div>
+                    <div>🌱✨ Sua escolha de hoje constrói o futuro de amanhã!<br>
+                    Cada atitude conta quando o assunto é cuidar do planeta. Nossos produtos sustentáveis são feitos para quem quer praticidade, qualidade e consciência ambiental no dia a dia.<br><br>
+                    💚 Faça parte dessa transformação: peça pelo WhatsApp, receba com rapidez e ajude a escrever uma nova história para o nosso planeta. 🌎✨<br><br>
+                    📦 Entrega rápida e consciente | ♻️ 100% sustentável<br><br>
+                    #EcoFriendly #Sustentabilidade #ConsumoConsciente #EcoRienoly</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="vote-section">
+            <div class="vote-text">Analisou todas as campanhas? Agora é hora de votar!</div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeFrzApB4gspl3i3U2eI5_BEA_uN0r4ZUm_fVGli8f0t_0Y1w/viewform?usp=header" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="vote-button">
+               🗳️ Vote Aqui
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(input, previewId) {
+            const file = input.files[0];
+            const preview = document.getElementById(previewId);
+            const uploadContent = document.getElementById('upload-content' + previewId.slice(-1));
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    uploadContent.style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Add hover effects to campaign cards
+        document.querySelectorAll('.campaign-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98ad52e17480f1ff',t:'MTc1OTgzOTMyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
